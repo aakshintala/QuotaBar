@@ -51,6 +51,8 @@ struct QuotaBarApp: App {
             provider("cursor", "Cursor"),
             provider("opencode-go", "OpenCode Go"),
             provider("muse", "Muse"),
+            provider("antigravity", "Antigravity"),
+            provider("antigravity-claude-gpt", "Antigravity (Claude and GPT)"),
         ]
         settingsRepository.keepProviders(providers.map(\.id))
         AppLog.providers.info("Created \(providers.count) providers")

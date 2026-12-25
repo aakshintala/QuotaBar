@@ -20,6 +20,7 @@ import (
 
 	"quotad/feed"
 	"quotad/monitor"
+	"quotad/providers/antigravity"
 	"quotad/providers/claude"
 	"quotad/providers/codex"
 	"quotad/providers/cursor"
@@ -96,6 +97,7 @@ func runServer(args []string, stderr io.Writer) int {
 		opencode.New(),
 		muse.New(),
 	}
+	providers = append(providers, antigravity.New()...)
 
 	loader := settings.NewLoader(*settingsPath)
 	cfg := loader.Current()
@@ -169,6 +171,10 @@ func displayName(id string) string {
 		return "OpenCode Go"
 	case "muse":
 		return "Muse"
+	case antigravity.GeminiID:
+		return "Antigravity"
+	case antigravity.ClaudeGPTID:
+		return "Antigravity (Claude and GPT)"
 	}
 	return id
 }

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-QuotaBar is a macOS menu bar app (Swift 6, SwiftUI, macOS 15+) that shows how much of each AI coding subscription is left. It is a client of the `quotad` Go daemon: quotad runs the five provider probes and serves `GET http://127.0.0.1:8787/quotas`, and the app reads that feed to drive its menu bar icon, popover, settings window, themes and quota alerts. The app never probes a provider API and never serves HTTP itself. It started as a fork of ClaudeBar and was cut down to five providers; read the code, not old upstream docs or issues.
+QuotaBar is a macOS menu bar app (Swift 6, SwiftUI, macOS 15+) that shows how much of each AI coding subscription is left. It is a client of the `quotad` Go daemon: quotad runs the provider probes and serves `GET http://127.0.0.1:8787/quotas`, and the app reads that feed to drive its menu bar icon, popover, settings window, themes and quota alerts. The app never probes a provider API and never serves HTTP itself. It started as a fork of ClaudeBar and was cut down to five providers; read the code, not old upstream docs or issues.
 
 ## Providers
 
@@ -11,6 +11,8 @@ QuotaBar is a macOS menu bar app (Swift 6, SwiftUI, macOS 15+) that shows how mu
 | `cursor` | Cursor |
 | `opencode-go` | OpenCode Go |
 | `muse` | Muse |
+| `antigravity` | Antigravity (Gemini models) |
+| `antigravity-claude-gpt` | Antigravity (Claude and GPT models) |
 
 Every provider is the one `AIProvider` class with a `FeedUsageProbe(id:client:)` reading its entry from quotad's feed. The id is the settings key and the feed id: never change one that has shipped. Probes, credential handling, the feed server and the Claude Code hooks all live in `quotad/`; see `docs/plans/go-daemon.md`.
 

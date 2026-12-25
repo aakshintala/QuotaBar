@@ -1,6 +1,6 @@
 # QuotaBar
 
-A macOS menu bar app that shows how much of your AI coding subscriptions is left: Claude, Codex, Cursor, OpenCode Go and Muse. It can also serve the same numbers to Claude Code sessions and other local tools over a localhost feed.
+A macOS menu bar app that shows how much of your AI coding subscriptions is left: Claude, Codex, Cursor, OpenCode Go, Muse and Antigravity. It can also serve the same numbers to Claude Code sessions and other local tools over a localhost feed.
 
 QuotaBar began as a fork of [tddworks/ClaudeBar](https://github.com/tddworks/ClaudeBar) and was cut down to the providers above. Thanks to the ClaudeBar authors and contributors.
 
@@ -25,6 +25,7 @@ QuotaBar reads the credentials each provider's own tool already stores, so there
 | Cursor | Cursor signed in on this Mac |
 | OpenCode Go | opencode signed in to OpenCode Go (`~/.local/share/opencode/auth.json`) |
 | Muse | The Muse CLI itself: quotad runs `muse usage --json` (`$MUSE_BIN`, else `~/.local/bin/muse`, else `PATH`) and never reads Muse credentials |
+| Antigravity | The Antigravity CLI itself: quotad runs `agy usage --json` (`$AGY_BIN`, else `~/.local/bin/agy`, else `PATH`) at most every five minutes. Gemini models and Claude and GPT models have separate limits, so they show as two entries |
 
 Turn providers on or off in Settings. For Muse, first sign in with `muse login`; QuotaBar reads the CLI's OAuth login read-only and requires the existing `providers.meta.api_key` as evidence that Muse completed its initial onboarding. QuotaBar never calls the undocumented key-issuance endpoint to create that key. A valid OAuth token without this standing key is reported separately with guidance to finish login in Muse. An inference key alone cannot fetch subscription quota. Muse quota requests are limited to one per login every five minutes; Meta may omit usage while its session window is idle. Settings are stored in `~/.quotabar/settings.json` and logs in `~/Library/Logs/QuotaBar/`.
 
